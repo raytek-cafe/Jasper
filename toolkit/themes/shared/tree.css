@@ -40,16 +40,16 @@ treechildren::-moz-tree-row(multicol, odd) {
 }
 
 treechildren::-moz-tree-row(selected) {
-  background-color: -moz-cellhighlight;
+  background-color: var(--nocturne-cellhighlight, -moz-cellhighlight);
 }
 
 treechildren::-moz-tree-row(selected, focus) {
-  background-color: SelectedItem;
+  background-color: var(--nocturne-selecteditem, SelectedItem);
 }
 
 treechildren::-moz-tree-row(current, focus) {
   outline: var(--default-focusring);
-  outline-color: SelectedItem;
+  outline-color: var(--nocturne-selecteditem, SelectedItem);
   outline-offset: calc(-1 * var(--default-focusring-width));
 }
 
@@ -70,13 +70,13 @@ treechildren::-moz-tree-cell-text {
 treechildren::-moz-tree-image(selected),
 treechildren::-moz-tree-twisty(selected),
 treechildren::-moz-tree-cell-text(selected) {
-  color: -moz-cellhighlighttext;
+  color: var(--nocturne-cellhighlighttext, -moz-cellhighlighttext);
 }
 
 treechildren::-moz-tree-image(selected, focus),
 treechildren::-moz-tree-twisty(selected, focus),
 treechildren::-moz-tree-cell-text(selected, focus) {
-  color: SelectedItemText;
+  color: var(--nocturne-selecteditemtext, SelectedItemText);
 }
 
 /* ::::: lines connecting cells ::::: */
@@ -86,7 +86,7 @@ treechildren::-moz-tree-line {
 }
 
 treechildren::-moz-tree-line(selected, focus) {
-  border: 1px dotted SelectedItemText;
+  border: 1px dotted var(--nocturne-selecteditemtext, SelectedItemText);
 }
 
 /* ::::: tree separator ::::: */
@@ -102,8 +102,8 @@ treechildren::-moz-tree-separator {
 /* ::::: drop feedback ::::: */
 
 treechildren::-moz-tree-cell-text(primary, dropOn) {
-  background-color: SelectedItem;
-  color: SelectedItemText;
+  background-color: var(--nocturne-selecteditem, SelectedItem);
+  color: var(--nocturne-selecteditemtext, SelectedItemText);
 }
 
 treechildren::-moz-tree-drop-feedback {

@@ -16,19 +16,19 @@ richlistbox {
 }
 
 richlistitem[selected="true"] {
-  background-color: -moz-cellhighlight;
-  color: -moz-cellhighlighttext;
+  background-color: var(--nocturne-cellhighlight, -moz-cellhighlight);
+  color: var(--nocturne-cellhighlighttext, -moz-cellhighlighttext);
 }
 
 richlistbox:where(:focus) > richlistitem[selected="true"] {
-  background-color: SelectedItem;
-  color: SelectedItemText;
+  background-color: var(--nocturne-selecteditem, SelectedItem);
+  color: var(--nocturne-selecteditemtext, SelectedItemText);
 }
 
 richlistbox[seltype="multiple"]:focus > richlistitem[current="true"],
 richlistbox.theme-listbox:focus > richlistitem[current="true"] {
   outline: var(--default-focusring);
-  outline-color: SelectedItem;
+  outline-color: var(--nocturne-selecteditem, SelectedItem);
   outline-offset: calc(-1 * var(--default-focusring-width));
 }
 
@@ -42,13 +42,13 @@ richlistbox.theme-listbox > richlistitem {
 }
 
 richlistbox.theme-listbox > richlistitem[selected="true"] {
-  background-color: -moz-cellhighlight;
-  color: -moz-cellhighlighttext;
+  background-color: var(--nocturne-cellhighlight, -moz-cellhighlight);
+  color: var(--nocturne-cellhighlighttext, -moz-cellhighlighttext);
 }
 
 richlistbox.theme-listbox:focus > richlistitem[selected="true"] {
-  background-color: SelectedItem;
-  color: SelectedItemText;
+  background-color: var(--nocturne-selecteditem, SelectedItem);
+  color: var(--nocturne-selecteditemtext, SelectedItemText);
 }
 
 richlistbox.theme-listbox > richlistitem > label {

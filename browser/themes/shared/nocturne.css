@@ -256,6 +256,20 @@
   }
 }
 
+@media not -moz-pref("nocturne.colors", 0) {
+  @media not (forced-colors) {
+    :root {
+      --nocturne-selecteditem: light-dark(SelectedItem, var(--color-accent-primary));
+      --nocturne-selecteditemtext: light-dark(SelectedItemText, contrast-color(var(--color-accent-primary)));
+      --nocturne-cellhighlight: light-dark(-moz-cellhighlight, var(--color-accent-primary));
+      --nocturne-cellhighlighttext: light-dark(-moz-cellhighlighttext, contrast-color(var(--color-accent-primary)));
+      --organizer-focus-selected-background: var(--color-accent-primary) !important;
+      --organizer-focus-selected-color: contrast-color(var(--color-accent-primary)) !important;
+      --organizer-outline-color: var(--color-accent-primary) !important;
+    }
+  }
+}
+
 
 /* Aero fog and other settings */
 
