@@ -1077,6 +1077,26 @@ void nsLookAndFeel::EnsureInit() {
   mTitlebarColors = ComputeTitlebarColors();
 
   mColorAccent = [&] {
+    if (!IsWin10OrLater()) {
+      BOOL compositionEnabled = FALSE;
+      if (!nsUXThemeData::IsHighContrastOn() &&
+          WinUtils::dwmIsCompositionEnabledPtr &&
+          SUCCEEDED(WinUtils::dwmIsCompositionEnabledPtr(&compositionEnabled)) &&
+          compositionEnabled) {
+        // DwmGetColorizationColor returns a blended color rather than the base
+        // color the user picked, which the registry holds as 0xAARRGGBB.
+        WinRegistry::Key dwmKey(HKEY_CURRENT_USER,
+                                u"SOFTWARE\\Microsoft\\Windows\\DWM"_ns,
+                                WinRegistry::KeyMode::QueryValue);
+        if (dwmKey) {
+          if (auto color = dwmKey.GetValueAsDword(u"ColorizationColor"_ns)) {
+            return NS_RGB((*color >> 16) & 0xff, (*color >> 8) & 0xff,
+                          *color & 0xff);
+          }
+        }
+      }
+      return GetColorForSysColorIndex(COLOR_HIGHLIGHT);
+    }
     if (auto accent = WindowsUIUtils::GetAccentColor()) {
       return *accent;
     }
